@@ -1,0 +1,27 @@
+body {
+  background: radial-gradient(circle at top,#0b1020,#05060d);
+}
+
+.card {
+  transition: 0.2s;
+  animation: float 4s infinite ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.08) rotate(1deg);
+  box-shadow: 0 0 25px #3b82f6;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+/* glowing buttons */
+button {
+  transition:0.2s;
+}
+button:hover {
+  box-shadow:0 0 15px #3b82f6;
+}

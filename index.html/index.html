@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Hub</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+}
+
+header {
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#020617;
+}
+
+input {
+  padding:8px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:12px;
+  padding:15px;
+}
+
+.card {
+  background:#1e293b;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.card:hover {
+  transform:scale(1.05);
+}
+
+.card img {
+  width:100%;
+  height:100px;
+  object-fit:cover;
+}
+
+.title {
+  padding:8px;
+  text-align:center;
+  font-size:14px;
+}
+
+#player {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+}
+
+#player iframe {
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+.close {
+  position:absolute;
+  top:10px;
+  right:20px;
+  font-size:30px;
+  cursor:pointer;
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2 id="title">All Games</h2>
+<input id="search" placeholder="Search...">
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div id="player">
+<span class="close" onclick="closeGame()">✖</span>
+<iframe id="frame"></iframe>
+</div>
+
+<script>
+const games = [
+{
+name: "2048",
+cat: "Puzzle",
+url: "https://play2048.co/",
+img: "https://play2048.co/meta/apple-touch-icon.png"
+},
+{
+name: "Tetris",
+cat: "Puzzle",
+url: "https://tetris.com/play-tetris",
+img: "https://tetris.com/sites/all/themes/tetris/images/icons/icon-192x192.png"
+},
+{
+name: "Slope",
+cat: "Action",
+url: "https://ubg365.github.io/slope/",
+img: "https://ubg365.github.io/slope/slope.jpg"
+},
+{
+name: "Run 3",
+cat: "Action",
+url: "https://ubg365.github.io/run-3/",
+img: "https://ubg365.github.io/run-3/run3.png"
+},
+{
+name: "Drift Hunters",
+cat: "Racing",
+url: "https://ubg365.github.io/drift-hunters/",
+img: "https://ubg365.github.io/drift-hunters/img/icon.png"
+},
+{
+name: "Minecraft Classic",
+cat: "Action",
+url: "https://classic.minecraft.net/",
+img: "https://classic.minecraft.net/assets/favicon-96x96.png"
+},
+{
+name: "Rivals",
+cat: "Action",
+url: "https://www.crazygames.com/game/veck-io",
+img: "https://imgs.crazygames.com/veck-io_16x9/20251204101357/veck-io_16x9-cover?metadata=none&quality=75&height=50&dpr=2"
+}
+];
+
+let currentCategory = "All";
+
+function render(){
+const grid = document.getElementById("grid");
+const search = document.getElementById("search").value.toLowerCase();
+
+grid.innerHTML = "";
+
+games
+.filter(g => g.name.toLowerCase().includes(search))
+.forEach(g => {
+const div = document.createElement("div");
+div.className = "card";
+
+div.innerHTML = `
+<img src="${g.img}">
+<div class="title">${g.name}</div>
+`;
+
+div.onclick = () => openGame(g.url);
+
+grid.appendChild(div);
+});
+}
+
+function openGame(url){
+document.getElementById("player").style.display = "block";
+document.getElementById("frame").src = url;
+}
+
+function closeGame(){
+document.getElementById("player").style.display = "none";
+document.getElementById("frame").src = "";
+}
+
+document.getElementById("search").addEventListener("input", render);
+
+render();
+</script>
+
+</body>
+</html>
